@@ -1,0 +1,29 @@
+{
+  "name": "agentmailbox",
+  "version": "1.0.0",
+  "description": "Audit email DNS deliverability, scan repos for agent email bugs, compare monthly provider costs, and migrate email callsites to AgentMailbox.",
+  "author": {
+    "name": "Compostable AI",
+    "url": "https://agentmailbox.to"
+  },
+  "homepage": "https://agentmailbox.to",
+  "repository": "https://github.com/compostableai/agentmailbox-skills",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "deliverability",
+    "spf",
+    "dmarc",
+    "dkim",
+    "mta-sts",
+    "agent-safety",
+    "agentmailbox",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/deliverability-audit",
+    "./skills/agent-email-safety",
+    "./skills/email-cost-check",
+    "./skills/migrate-to-agentmailbox"
+  ]
+}

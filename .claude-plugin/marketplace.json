@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentmailbox-skills",
+  "description": "Open-source agent skills for email deliverability audits, codebase safety scans, provider cost comparisons, and AgentMailbox migrations.",
+  "owner": {
+    "name": "Compostable AI",
+    "url": "https://agentmailbox.to"
+  },
+  "plugins": [
+    {
+      "name": "agentmailbox",
+      "description": "Audit email DNS deliverability, scan repos for agent email bugs, compare monthly provider costs, and migrate email callsites to AgentMailbox.",
+      "source": "./",
+      "version": "1.0.0",
+      "category": "development",
+      "license": "MIT",
+      "homepage": "https://agentmailbox.to",
+      "skills": [
+        "./skills/deliverability-audit",
+        "./skills/agent-email-safety",
+        "./skills/email-cost-check",
+        "./skills/migrate-to-agentmailbox"
+      ]
+    }
+  ]
+}
