@@ -24,6 +24,8 @@ Classify every callsite into one of two buckets:
 
 Ask the user to confirm they have signed up at [signup.agentmailbox.to](https://signup.agentmailbox.to), created a free `*.agentmailbox.to` subdomain or verified their custom domain in the Console, and created a least-privilege M2M Agent Identity at `https://agentmailbox.to/credentials/` (or connected via Mailbox MCP OAuth 2.1 PKCE).
 
+For zero-copy browser-approved authorization and live setup progress reporting in `https://agentmailbox.to/credentials/`, follow [`SETUP.md`](SETUP.md) (also published at `https://agentmailbox.to/skills/migrate-to-agentmailbox/SETUP.md`) to run the OAuth 2.0 device flow (`POST /api/device` and `POST /api/device/token`) and report fixed-enum milestones (`POST /api/setup/events`).
+
 ## Step 2. Map providers and endpoints
 
 Use this mapping when planning the diff:
