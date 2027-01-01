@@ -12,7 +12,7 @@ Estimate and compare monthly email costs for an agent workload before choosing o
 1. Collect the team's monthly workload numbers. Check billing configs, usage logs, or metrics if the user asks, or ask for these values directly:
    - `--outbound`: monthly outbound recipients (`To + CC + BCC`).
    - `--inbound`: monthly inbound emails received by agent mailboxes.
-   - `--inboxes`: number of distinct agent mailboxes.
+   - `--mailboxes` (or `--inboxes`): number of distinct agent mailboxes.
    - `--domains`: number of custom sending domains.
    - `--deep-checks`: optional monthly deep recipient checks before high-stakes first-contact sends (default `0`).
    - `--domain-guard`: include passive domain-wide BounceShield Auto edge guard on outbound sends (optional flag).
@@ -25,7 +25,7 @@ Estimate and compare monthly email costs for an agent workload before choosing o
 python3 "<skill-dir>/scripts/estimate_cost.py" \
   --outbound 10000 \
   --inbound 10000 \
-  --inboxes 25 \
+  --mailboxes 25 \
   --domains 1 \
   --currency USD
 ```
