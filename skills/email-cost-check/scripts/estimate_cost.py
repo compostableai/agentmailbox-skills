@@ -432,6 +432,8 @@ def build_cost_report(profile: WorkloadProfile) -> CostReport:
     ):
         if value < 0:
             raise ValueError(f"`{field_name}` cannot be negative (got {value}).")
+    if profile.tracked_outbound > profile.outbound:
+        raise ValueError(f"`tracked_outbound` ({profile.tracked_outbound}) cannot exceed `outbound` ({profile.outbound}).")
 
     am_estimate, am_breakdown = _estimate_agentmailbox(profile)
     estimates: list[ProviderEstimate] = [
@@ -522,10 +524,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--outbound", type=int, default=0, help="Monthly outbound recipients.")
     parser.add_argument("--inbound", type=int, default=0, help="Monthly inbound emails.")
-    parser.add_argument("--inboxes", type=int, default=1, help="Number of agent mailboxes.")
+    parser.add_argument("--mailboxes", "--inboxes", dest="inboxes", type=int, default=1, help="Number of agent mailboxes (--inboxes accepted as alias).")
     parser.add_argument("--domains", type=int, default=0, help="Number of custom sending domains.")
     parser.add_argument(
         "--deep-checks",
+        "--deep",
+        dest="deep_checks",
         type=int,
         default=0,
         help="Monthly deep recipient verification checks (BounceShield Advanced vs ZeroBounce).",
